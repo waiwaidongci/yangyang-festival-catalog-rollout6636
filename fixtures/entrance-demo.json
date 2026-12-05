@@ -1,0 +1,117 @@
+[
+  {
+    "action": "configure-entrances",
+    "data": {
+      "slot": "slot-1000",
+      "time": 1000,
+      "entrances": [
+        {"entrance": "A1", "capacity": 12},
+        {"entrance": "A2", "capacity": 8, "versions": ["v1"],
+         "languages": ["zh"], "accessible": false}
+      ]
+    },
+    "expect": {"configured": 2, "created": 2}
+  },
+  {
+    "action": "register-group",
+    "data": {"group": "G-001", "slot": "slot-1000", "time": 1001,
+             "size": 6, "version": "v1", "language": "zh", "accessible": false},
+    "expect": {"inserted": true, "status": "pending", "entrance": "A1", "placed": true}
+  },
+  {
+    "action": "register-group",
+    "data": {"group": "G-002", "slot": "slot-1000", "time": 1002,
+             "size": 4, "version": "v2", "language": "en", "accessible": true},
+    "expect": {"inserted": true, "entrance": "A1", "version": "v2",
+               "language": "en", "accessible": true}
+  },
+  {
+    "action": "register-group",
+    "data": {"group": "G-003", "slot": "slot-1000", "time": 1003,
+             "size": 8, "version": "v1", "language": "zh", "accessible": false},
+    "expect": {"inserted": true, "entrance": "A2"}
+  },
+  {
+    "action": "confirm-group",
+    "data": {"group": "G-001", "time": 1100},
+    "expect": {"status": "confirmed", "entrance": "A1", "duplicate": false}
+  },
+  {
+    "action": "confirm-group",
+    "data": {"group": "G-002", "time": 1101},
+    "expect": {"status": "confirmed", "entrance": "A1", "duplicate": false}
+  },
+  {
+    "action": "confirm-group",
+    "data": {"group": "G-001", "time": 1102},
+    "expect": {"status": "confirmed", "entrance": "A1", "duplicate": true}
+  },
+  {
+    "action": "read-group-entrance",
+    "data": {"group": "G-001"},
+    "expect": {"entrance": "A1", "status": "confirmed"}
+  },
+  {
+    "action": "register-group",
+    "data": {"group": "G-004", "slot": "slot-1000", "time": 1004,
+             "size": 6, "version": "v1", "language": "zh", "accessible": false},
+    "expect": {"inserted": true, "entrance": null, "placed": false}
+  },
+  {
+    "action": "rearrange-groups",
+    "data": {"slot": "slot-1000", "time": 1103},
+    "expect": {"changed": 0}
+  },
+  {
+    "action": "confirm-group",
+    "data": {"group": "G-004", "time": 1104},
+    "error": 409
+  },
+  {
+    "action": "configure-entrances",
+    "data": {
+      "slot": "slot-1000",
+      "time": 1105,
+      "entrances": [
+        {"entrance": "A1", "capacity": 18},
+        {"entrance": "A2", "capacity": 8, "versions": ["v1"],
+         "languages": ["zh"], "accessible": false}
+      ]
+    },
+    "expect": {"configured": 2, "created": 0, "updated": 2}
+  },
+  {
+    "action": "confirm-group",
+    "data": {"group": "G-004", "time": 1106},
+    "expect": {"status": "confirmed", "entrance": "A1", "duplicate": false,
+               "used_after": 16, "remaining_after": 2}
+  },
+  {
+    "action": "confirm-group",
+    "data": {"group": "G-003", "time": 1107},
+    "expect": {"status": "confirmed", "entrance": "A2", "used_after": 8,
+               "remaining_after": 0}
+  },
+  {
+    "action": "entrance-queue-status",
+    "data": {"slot": "slot-1000"},
+    "expect": {"confirmed_count": 4, "pending_count": 0,
+               "people_confirmed": 24, "people_planned": 24,
+               "unplaced_count": 0}
+  },
+  {
+    "action": "inspect-group-entrance",
+    "data": {"group": "G-004"},
+    "expect": {"entrance": "A1", "status": "confirmed"}
+  },
+  {
+    "action": "list-tour-groups",
+    "data": {"slot": "slot-1000"},
+    "expect": {"count": 4}
+  },
+  {
+    "action": "group-move-ledger",
+    "data": {"slot": "slot-1000", "limit": 100},
+    "expect": {"count": 12, "head": 12}
+  }
+]

@@ -15,6 +15,8 @@ python3 -m service --db state/demo.sqlite3 serve
 
 使用 Python 3.11.2。CLI、HTTP 服务和测试仅依赖标准库。已有 pytest 的环境可直接执行 `pytest -q`。
 
+两版导览共用入口的团体容量排队、待确认团重排、挪位/确认并发定序与原号回读见 [入口排队说明](docs/ENTRANCE_QUEUE.md)，可运行 `python3 -m service --db state/entrance-demo.sqlite3 demo --scenario fixtures/entrance-demo.json` 查看 18 步完整演示（契约测试见 `tests/test_entrance_queue_contract.py`）。
+
 ## 容器
 
 ```sh
